@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send Article to Kindle (via your Gmail)</title>
+<meta name="description" content="A Chrome extension that turns the article you are reading into a clean EPUB and emails it to your Kindle from your own Gmail account. No third-party server.">
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 640px; margin: 32px auto; font: 15px/1.6 system-ui, sans-serif; padding: 0 20px; }
+h1 { font-size: 24px; margin-bottom: 4px; }
+h2 { font-size: 17px; margin-top: 30px; }
+.tagline { font-size: 16px; color: #555; margin-top: 0; }
+@media (prefers-color-scheme: dark) { .tagline, .foot { color: #aaa; } }
+a { color: #1a73e8; }
+code { background: rgba(127,127,127,.15); padding: 1px 5px; border-radius: 4px; }
+.step { border-left: 3px solid #2c7a3f; padding-left: 14px; margin: 16px 0; }
+.warn { background: #fdf3e0; border: 1px solid #e0b75c; border-radius: 6px; padding: 10px 14px; }
+@media (prefers-color-scheme: dark) { .warn { background: #3a3320; border-color: #8a7430; } }
+.foot { color: #555; font-size: 13px; margin-top: 36px; }
+ul { padding-left: 22px; }
+</style>
+</head>
+<body>
+<h1>Send Article to Kindle</h1>
+<p class="tagline">Turn the page you are reading into a clean ebook and email it
+to your Kindle &mdash; from your own Gmail account.</p>
+
+<p>A Chrome extension. It extracts the readable part of an article with Mozilla
+Readability, builds a proper EPUB with a cover, and emails it to your
+<code>@kindle.com</code> address using your own Gmail. <strong>Nothing passes
+through anyone else's server</strong>, because there isn't one: the conversion
+happens in your browser and the mail comes from your account.</p>
+
+<h2>What it does</h2>
+<ul>
+<li><strong>Quick send</strong> &mdash; <code>Alt+K</code>, or right-click &rarr;
+"Send page to Kindle".</li>
+<li><strong>Preview first</strong> &mdash; edit the title and author before
+sending; see word count, reading time and the cover.</li>
+<li><strong>Send a selection</strong> &mdash; highlight text, right-click, send
+just that.</li>
+<li><strong>Send several tabs</strong> &mdash; combine open tabs into one
+multi-chapter ebook.</li>
+<li><strong>Forward a PDF</strong> &mdash; send a PDF you're viewing, including
+one opened from your own disk, straight through without conversion.</li>
+<li><strong>Readable formatting</strong> &mdash; no paragraph indents, headings
+and lists preserved, images embedded, links flattened by default.</li>
+</ul>
+
+<h2>Setting it up</h2>
+<p>Two things need doing once, and the second one is the step everybody
+misses.</p>
+
+<div class="step">
+<h3>1. Sign in with Google</h3>
+<p>The extension asks for send-only Gmail access
+(<code>gmail.send</code>) plus your email address. It cannot read your mail.</p>
+</div>
+
+<div class="step">
+<h3>2. Approve your Gmail address at Amazon</h3>
+<p>At Amazon &rarr; <strong>Manage Your Content and Devices</strong> &rarr;
+<strong>Preferences</strong> &rarr; <strong>Personal Document Settings</strong>,
+find your Send-to-Kindle address and add your Gmail address to the
+<strong>Approved Personal Document E-mail List</strong>.</p>
+<p class="warn">If your sending address isn't on that list, Amazon discards the
+email silently &mdash; no bounce, no error, nothing arrives. This is the single
+most common reason a send appears to work but never shows up.</p>
+</div>
+
+<p>The extension walks you through both steps on first install.</p>
+
+<h2>Privacy</h2>
+<p>All processing is local. The extension stores your Kindle address and a few
+formatting preferences in your own Chrome profile, never keeps article content,
+and contains no analytics or tracking of any kind. Full detail in the
+<a href="./privacy.html">privacy policy</a>.</p>
+
+<h2>Support</h2>
+<p>Issues and questions:
+<a href="https://github.com/adnuta1" target="_blank" rel="noopener">github.com/adnuta1</a>.</p>
+<p>The extension is free and has no paid tier. If it saves you time, you can
+<a href="https://ko-fi.com/sendtokindle" target="_blank" rel="noopener">buy me a coffee</a>.</p>
+
+<p class="foot">
+Not affiliated with, endorsed by, or sponsored by Amazon. Kindle is a trademark
+of Amazon.com, Inc. Not affiliated with or endorsed by Google. Gmail is a
+trademark of Google LLC.
+</p>
+</body>
+</html>

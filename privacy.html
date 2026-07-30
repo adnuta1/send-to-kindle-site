@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Send Article to Kindle</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 640px; margin: 32px auto; font: 15px/1.6 system-ui, sans-serif; padding: 0 20px; }
+h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 28px; }
+code { background: rgba(127,127,127,.15); padding: 1px 5px; border-radius: 4px; }
+a { color: #1a73e8; }
+.updated { color: #555; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .updated { color: #aaa; } }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #ccc; padding: 6px 9px; text-align: left; vertical-align: top; font-size: 14px; }
+th { background: rgba(127,127,127,.12); }
+</style>
+</head>
+<body>
+<h1>Privacy Policy</h1>
+<p class="updated">Send Article to Kindle (via your Gmail) — last updated 29 July 2026</p>
+
+<p><strong>Summary: this extension has no server.</strong> Articles are converted
+to an ebook inside your own browser and emailed from your own Gmail account to
+your own Kindle address. No content is sent to the developer or to any third
+party, because there is nowhere for it to go. There is no analytics, no
+telemetry, and no tracking of any kind.</p>
+
+<h2>What the extension stores</h2>
+<p>Settings are saved with Chrome's <code>storage.sync</code> API, which keeps
+them in your own Chrome profile (and syncs them between your own signed-in Chrome
+installations, if you have sync enabled). They are not transmitted to the
+developer.</p>
+
+<table>
+<tr><th>Stored value</th><th>Why</th></tr>
+<tr><td>Your Kindle email address</td><td>The destination the ebook is emailed to. Required.</td></tr>
+<tr><td>Formatting preferences (include images, strip hyperlinks, generate cover)</td><td>So sends behave the same each time.</td></tr>
+<tr><td>Toolbar-click behavior</td><td>Whether clicking the icon sends immediately or opens the preview.</td></tr>
+<tr><td>Credentialed-host list</td><td>The hosts you explicitly allowed cookies to be sent to for PDF downloads. Empty by default.</td></tr>
+</table>
+
+<p><strong>Article content is never stored.</strong> The extracted text, images
+and generated ebook exist only in memory for the duration of a single send. The
+article <em>title</em> is briefly held in session storage so the popup can show
+the last status; that is cleared when the browser closes and is never synced.</p>
+
+<h2>What leaves your computer</h2>
+<p>Exactly three kinds of request, all of which you initiate:</p>
+<ol>
+<li><strong>The email itself</strong>, to the Gmail API
+(<code>gmail.googleapis.com</code>), sent from your own account to your own
+Kindle address. This carries the ebook you asked to send.</li>
+<li><strong>Your own email address</strong>, read once from Google's userinfo
+endpoint, so the extension can fill in the sender and show you which address to
+approve at Amazon. This is a read; nothing is uploaded.</li>
+<li><strong>Images and PDFs from the page you are sending</strong>, if you
+enabled image embedding or are forwarding a PDF. These requests go to the
+article's own image URLs or the PDF's own address — never to a third party
+chosen by the extension. Cookies are omitted unless you explicitly add a host to
+the credentialed-host list in Settings, and requests to loopback, link-local and
+private network addresses are refused outright.</li>
+</ol>
+
+<p>There is no other network activity. No usage statistics, no crash reports, no
+advertising or affiliate code, no third-party scripts.</p>
+
+<h2>Google account access</h2>
+<p>Signing in grants two OAuth scopes and no others:</p>
+<ul>
+<li><code>gmail.send</code> — permission to send mail. It <strong>cannot read,
+search, or delete</strong> anything in your mailbox.</li>
+<li><code>userinfo.email</code> — your email address only.</li>
+</ul>
+<p>The access token is held and refreshed by Chrome's own identity system. The
+extension never writes it to storage and never transmits it anywhere except to
+Google. You can revoke access at any time at
+<a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">your
+Google account permissions page</a>.</p>
+
+<h2>Data sharing and sale</h2>
+<p>No data is sold, rented, or shared. The developer receives nothing — no
+content, no addresses, no usage data. There is no account to create and no
+server to hold anything.</p>
+
+<h2>Permissions and why they exist</h2>
+<table>
+<tr><th>Permission</th><th>Purpose</th></tr>
+<tr><td><code>activeTab</code> + <code>scripting</code></td><td>Read the article from the tab you invoke the extension on, only at that moment. No script runs on pages you have not acted on.</td></tr>
+<tr><td><code>storage</code></td><td>Save the settings listed above.</td></tr>
+<tr><td><code>identity</code></td><td>Obtain the Google token used to send the mail.</td></tr>
+<tr><td><code>contextMenus</code></td><td>The right-click "Send page / Send selection" entries.</td></tr>
+<tr><td><code>offscreen</code></td><td>Draw the cover image on a canvas.</td></tr>
+<tr><td>Optional <code>http://*/*</code>, <code>https://*/*</code></td><td>Fetch article images for embedding, and download a PDF you are viewing. Requested from Settings, never at install; the extension works without it (images are skipped).</td></tr>
+<tr><td>Optional <code>file:///*</code></td><td>Forward a PDF you opened from your own disk. Requested from Settings, never at install.</td></tr>
+</table>
+
+<h2>Children</h2>
+<p>The extension is a general-purpose utility, is not directed at children, and
+collects nothing from anyone.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the revised version will be posted here with an
+updated date. Material changes affecting how data is handled will also be noted
+in the extension's release notes.</p>
+
+<h2>Contact</h2>
+<p>Questions or problems: <a href="https://github.com/adnuta1" target="_blank" rel="noopener">github.com/adnuta1</a>.</p>
+
+<hr>
+<p class="updated">Not affiliated with, endorsed by, or sponsored by Amazon.
+Kindle is a trademark of Amazon.com, Inc. Not affiliated with or endorsed by
+Google. Gmail is a trademark of Google LLC.</p>
+<p><a href="./">&larr; Back</a></p>
+</body>
+</html>
